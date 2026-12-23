@@ -1,0 +1,761 @@
+/* OUTPOST UI — dark, stylized, custom controls. No default browser widgets. */
+
+:root {
+  --bg: #0b0e13;
+  --panel: #141a24;
+  --panel-2: #1b2330;
+  --accent: #f5a740;
+  --accent-2: #9fd4f8;
+  --good: #58d858;
+  --bad: #e05050;
+  --text: #e8e4d8;
+  --text-dim: #9aa4b2;
+  --border: #2a3444;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  background: linear-gradient(180deg, #22304a, #16203a);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  letter-spacing: 0.4px;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2c3e5e, #1c2a4a);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.btn:active:not(:disabled) { transform: translateY(0); }
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, #f5a740, #d08a2c);
+  border-color: #f5c060;
+  color: #1a1208;
+  font-weight: bold;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffc058, #e09a3c);
+}
+
+.btn.danger {
+  background: linear-gradient(180deg, #a03a3a, #7a2a2a);
+  border-color: #d05050;
+}
+
+.btn.small { padding: 6px 12px; font-size: 13px; }
+
+/* --- Screens ------------------------------------------------------------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-screen {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(245, 167, 64, 0.12), transparent 60%),
+    var(--bg);
+}
+
+.title {
+  font-size: 64px;
+  letter-spacing: 12px;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(245, 167, 64, 0.35);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  font-size: 14px;
+}
+
+.menu-buttons { display: flex; flex-direction: column; gap: 14px; }
+
+/* B2: gentle first-run nudge on the main menu. */
+.menu-hint {
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* P2/P3: one-line notices on the codex and campaign screens. */
+.screen-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-align: center;
+  max-width: 420px;
+}
+
+/* B4: per-map difficulty picker on campaign cards. */
+.difficulty-row { display: flex; gap: 6px; }
+
+.diff-btn { padding: 4px 8px; font-size: 11px; letter-spacing: 0.5px; }
+
+.diff-btn.active { border-color: var(--accent); background: #2a2418; color: var(--accent); }
+
+/* P1: map HP-scale tag on cards, and the effective (map × difficulty)
+ * multiplier readout under the picker. */
+.map-card .hp-tag {
+  align-self: flex-start;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--accent-2);
+}
+
+.diff-readout {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+/* B1: enemy codex grid. */
+.codex-screen { background: var(--bg); gap: 18px; overflow-y: auto; padding: 16px 0; }
+
+.codex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 1100px;
+  padding: 0 24px;
+  justify-content: center;
+}
+
+.codex-card {
+  width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.codex-card.boss { border-color: #c23b5b; }
+
+.codex-head { display: flex; align-items: center; gap: 8px; }
+
+.codex-swatch { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+.codex-card h3 { margin: 0; font-size: 15px; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+
+.codex-boss-tag {
+  font-size: 9px;
+  border: 1px solid #c23b5b;
+  color: #f8d0e0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.codex-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.codex-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.codex-tag {
+  font-size: 9px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.codex-leak { font-size: 11px; color: var(--text-dim); }
+
+/* --- Campaign select ------------------------------------------------------ */
+
+.campaign-screen { background: var(--bg); gap: 18px; }
+
+.campaign-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  padding: 0 24px;
+}
+
+.map-card {
+  width: 240px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.map-card.unlocked:hover { transform: translateY(-3px); border-color: var(--accent); cursor: pointer; }
+
+.map-card.locked { opacity: 0.55; filter: grayscale(0.6); }
+
+.map-card h3 { margin: 0; font-size: 18px; color: var(--accent); }
+
+.map-card .theme-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.map-card p { margin: 0; font-size: 13px; color: var(--text-dim); line-height: 1.4; }
+
+.stars { color: var(--accent-2); font-size: 14px; letter-spacing: 2px; }
+
+.badge {
+  align-self: flex-start;
+  background: rgba(88, 216, 88, 0.15);
+  border: 1px solid var(--good);
+  color: var(--good);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* --- Game screen ---------------------------------------------------------- */
+
+.game-wrap { position: absolute; inset: 0; }
+
+.canvas-host { position: absolute; inset: 0; }
+
+.canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-top {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: rgba(11, 14, 19, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 18px;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.hud-item { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+
+.gold-label { color: var(--accent); font-weight: bold; font-size: 18px; }
+
+.core-bar {
+  width: 140px;
+  height: 10px;
+  background: #2a1a1a;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.core-fill { height: 100%; background: linear-gradient(90deg, #d05050, #f5a740); transition: width 0.2s ease; }
+
+.wave-label { color: var(--text-dim); font-size: 13px; }
+
+.boss-banner {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(194, 59, 91, 0.2);
+  border: 1px solid #c23b5b;
+  color: #f8d0e0;
+  padding: 6px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  animation: pulse 1.2s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+.wave-toast {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--accent-2);
+  font-size: 22px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 16px rgba(159, 212, 248, 0.5);
+  animation: toast 2.4s ease forwards;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@keyframes toast {
+  0% { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --- Build bar & panels --------------------------------------------------- */
+
+.hud-bottom {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: rgba(11, 14, 19, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.build-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 74px;
+  transition: border-color 0.12s ease, transform 0.08s ease;
+}
+
+.build-btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+.build-btn.active { border-color: var(--accent); background: #2a2418; }
+
+.build-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.build-btn .tower-name { font-size: 12px; color: var(--text); }
+
+.build-btn .tower-cost { font-size: 12px; color: var(--accent); font-weight: bold; }
+
+.build-btn .tower-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* A-MR1/A12 role badges (NO FLYERS / SUPPORT / CHAINS) share one style. */
+.tower-flag {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.5px;
+}
+
+.insufficient { animation: shake 0.3s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.panel {
+  position: absolute;
+  right: 14px;
+  top: 70px;
+  width: 280px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.panel h3 { margin: 0; color: var(--accent); font-size: 16px; }
+
+.panel .stat-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-dim); }
+
+.panel .stat-row b { color: var(--text); }
+
+.panel .desc { font-size: 12px; color: var(--text-dim); line-height: 1.4; margin: 0; }
+
+/* B8: specialization previews under each branch button. */
+.branch-option { display: flex; flex-direction: column; gap: 4px; }
+
+.branch-deltas {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+
+/* B3: end-screen per-tower report. */
+.end-report {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.end-report-title {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.end-report-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.end-report-row .end-report-name {
+  flex: 1;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pass-3 fix 1: towers sold mid-run keep their report row — dimmed and
+ * tagged so the player can see what was traded away. */
+.end-report-row.sold { opacity: 0.7; }
+
+.end-report-sold {
+  margin-left: 6px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--text-dim);
+}
+
+/* B2: tutorial overlay body copy. */
+.tutorial-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+.tutorial-lines b { color: var(--text); }
+
+/* --- Hero bar ------------------------------------------------------------- */
+
+/* Sits above the build bar; the narrow-screen media query raises it further
+   when the build bar wraps to two rows. */
+.hero-bar { bottom: 76px; }
+
+.hero-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-btn.active { border-color: var(--accent-2); }
+
+.ability-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--text);
+  position: relative;
+}
+
+.ability-btn:disabled { opacity: 0.55; }
+
+.ability-btn .cd-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 14, 19, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* --- Overlays (pause / victory / defeat / settings) ----------------------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  backdrop-filter: blur(3px);
+}
+
+.overlay-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  min-width: 340px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.overlay-card h2 { margin: 0; letter-spacing: 4px; font-size: 28px; }
+
+.overlay-card h2.victory { color: var(--good); text-shadow: 0 0 18px rgba(88, 216, 88, 0.4); }
+.overlay-card h2.defeat { color: var(--bad); text-shadow: 0 0 18px rgba(224, 80, 80, 0.4); }
+
+.overlay-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* --- Settings ------------------------------------------------------------- */
+
+.settings-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+
+.settings-row label { flex: 0 0 130px; color: var(--text-dim); font-size: 13px; }
+
+.settings-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent);
+  height: 4px;
+}
+
+.settings-row .val { flex: 0 0 36px; text-align: right; color: var(--text); font-size: 12px; }
+
+.checkbox-row { display: flex; align-items: center; gap: 10px; color: var(--text-dim); font-size: 13px; }
+
+.toggle {
+  width: 44px;
+  height: 22px;
+  border-radius: 11px;
+  background: #2a3444;
+  border: 1px solid var(--border);
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--text-dim);
+  transition: left 0.15s ease, background 0.15s ease;
+}
+
+.toggle.on .knob { left: 24px; background: var(--good); }
+
+/* --- B5: narrow screens (<= 600px) ----------------------------------------
+ * Every control must stay reachable and tappable: HUD and build bar wrap
+ * instead of overflowing, the upgrade panel moves to a top-center card (the
+ * bottom bars wrap and grow taller there, so a bottom anchor would collide),
+ * and cards shrink to fit. Fonts step down one notch — nothing is removed.
+ *
+ * Pass-3 fix 2: the panel is compacted (tighter padding/gaps/fonts, wider
+ * card) and the wave toast / boss banner are re-stacked between the HUD and
+ * the panel, so at ~480px and ~360px the panel, both HUD bands, the toast
+ * and the banner occupy disjoint vertical bands. Nothing is removed. */
+@media (max-width: 600px) {
+  .hud-top {
+    gap: 8px;
+    padding: 5px 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* The base rule anchors with left: 50% only, so shrink-to-fit caps the
+       bar at half the viewport and forces extra wrap rows. An explicit
+       width reclaims the full 94vw strip (still centered by the transform). */
+    width: 94vw;
+  }
+
+  .hud-item { font-size: 12px; gap: 5px; }
+  .gold-label { font-size: 14px; }
+  .core-bar { width: 64px; }
+
+  .hud-bottom {
+    gap: 6px;
+    padding: 5px 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    /* Same shrink-to-fit cap as .hud-top — explicit width keeps the build
+       bar to two rows instead of three at ~360–480px. */
+    width: 94vw;
+  }
+
+  .build-btn { min-width: 52px; padding: 5px 5px; }
+  .build-btn .tower-name { font-size: 10px; }
+  .build-btn .tower-cost { font-size: 10px; }
+  .tower-flag { font-size: 8px; }
+
+  /* Hero bar stays slim so deployed heroes still fit on one row. */
+  .hero-btn { padding: 4px 8px; font-size: 11px; }
+  .ability-btn { padding: 4px 8px; font-size: 10px; }
+
+  /* The upgrade panel moves to a top-center card under the (wrapped) HUD:
+     the bottom bars wrap and grow taller on narrow screens, so a bottom
+     anchor would collide with them. All bottom controls stay visible.
+     Pass-3 fix 2: compacted and moved to the top strip.
+     Pass-4: the card is also height-capped — the hero bar's top edge sits
+     at 100dvh - 156px (bottom offset) - ~34px (one-row height), so a cap
+     of 100dvh - 340px keeps 140px-top content clear of it by >= 10px even
+     with the tallest (level-3 branched) panel; any excess scrolls inside
+     the card instead of covering the hero bar. */
+  .panel {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    top: 140px;
+    bottom: auto;
+    width: min(320px, 94vw);
+    padding: 8px;
+    gap: 4px;
+    max-height: calc(100dvh - 340px);
+    overflow-y: auto;
+  }
+
+  .panel h3 { font-size: 14px; }
+  .panel .stat-row { font-size: 10px; }
+  .panel .desc { font-size: 10px; }
+  .panel .btn { padding: 5px 10px; font-size: 12px; }
+  .branch-deltas { font-size: 10px; line-height: 1.3; }
+
+  /* Pass-3 fix 2: banner and toast stack in the strip between the (two-row)
+     HUD and the panel — clear of hud-top even while the toast's entry
+     animation shifts it down 8px, and clear of each other. */
+  .boss-banner {
+    top: 92px;
+    font-size: 11px;
+    padding: 3px 12px;
+    letter-spacing: 2px;
+  }
+
+  .wave-toast {
+    top: 114px;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  /* Hero bar clears the (possibly two-row) build bar. */
+  .hero-bar { bottom: 156px; }
+
+  .overlay-card {
+    min-width: 0;
+    width: min(340px, 92vw);
+    padding: 20px 16px;
+  }
+
+  .overlay-buttons { gap: 8px; }
+
+  .campaign-grid { gap: 10px; padding: 0 8px; }
+  .map-card { width: min(240px, 92vw); padding: 12px; }
+
+  .codex-grid { gap: 8px; padding: 0 8px; }
+  .codex-card { width: min(220px, 92vw); padding: 10px; }
+
+  .title { font-size: 42px; letter-spacing: 8px; }
+  .subtitle { font-size: 12px; letter-spacing: 2px; }
+
+  /* Pass-3 fix 2 (found by measurement): body is overflow:hidden and the
+     screen/overlay boxes are fixed-height, flex-centered, overflow:visible —
+     content taller than the viewport clips in BOTH directions and the top
+     overflow is unreachable (Greenwood Trail's header was cut off at
+     360×640). Let the boxes scroll so every control stays reachable;
+     nothing is removed.
+     Pass-4: the rules are split — .screen is COLUMN flex, so
+     justify-content:flex-start is the vertical fix. .overlay is ROW flex,
+     so justify-content is HORIZONTAL there: keeping center re-centers the
+     card (pause/end/tutorial/settings were left-flush under the shared
+     rule). margin:auto on the card centers it in the free space and
+     collapses to 0 when the card is taller than the viewport, so tall
+     end-reports stay fully scroll-reachable instead of center-clipped. */
+  .screen {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+
+  .overlay {
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+
+  .overlay .overlay-card { margin: auto; }
+}
